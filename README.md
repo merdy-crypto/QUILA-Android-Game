@@ -1,38 +1,35 @@
-# AQUILA — Projet Unity 6 / Android (Phase 3)
+# AQUILA — Roman Fantasy RTS (Unity 6)
 
-AQUILA est un prototype RTS 3D mobile jouable à faire évoluer. Il combine défense contre des vagues, recrutement d'unités, déploiement d'escouades et siège de la forteresse adverse.
+AQUILA is a playable 3D RTS foundation for Android: two fortresses, destructible walls, troop recruitment, squad deployment, formations, towers, waves, resource income and victory/defeat conditions.
 
-## Contenu de cette version
-- Deux bases avec cœur, segments de murailles, soldats et vagues ennemies.
-- Recrutement individuel et par escouades.
-- Réserve militaire et déploiement progressif avec ordre ASSAUT.
-- Ordre RETRAITE.
-- Formations de réserve : ligne, phalange, colonne et coin.
-- Tours défensives automatiques pour les deux camps.
-- Revenus passifs : 15 pièces d'or toutes les 5 secondes.
-- Classes historiques et fantasy : légionnaire, archer, assassin, pyromancien, lancier, cavalier, prétorien, baliste, fauconnier, éléphant de guerre, nécromancien, gardien impérial et invocateur.
-- Conditions de victoire et de défaite.
+## Status (important)
+This is a **source project / playable prototype foundation**, not a finished AAA game or a signed APK. It uses Unity primitives for placeholder visuals. High-end character/fortress models, animation, VFX, audio, advanced navigation, multiplayer, save system, device profiling and final balancing still require production work and testing in Unity on Android.
 
-## Installation
-1. Installer Unity Hub sur un ordinateur.
-2. Installer Unity 6 avec **Android Build Support**, Android SDK & NDK Tools et OpenJDK.
-3. Créer un projet **3D (URP)**.
-4. Copier le dossier `Assets/AQUILA` de cette archive dans le dossier `Assets` du projet.
-5. Dans la scène, créer un GameObject vide nommé `AQUILA_Game`.
-6. Ajouter le composant `AquilaGameBootstrap`.
-7. Vérifier dans Player Settings que l'orientation est Landscape et que le système d'entrée utilisé est compatible avec l'UI classique.
-8. Lancer Play pour tester dans l'éditeur.
+## Open in Unity
+1. Install Unity Hub on a computer (Unity Editor is not supported as a normal workflow on Android phones).
+2. Install Unity **6000.0 LTS** with Android Build Support, Android SDK & NDK Tools and OpenJDK.
+3. Open this folder as a Unity project.
+4. In Unity, use **Tools → AQUILA → Create Playable Arena Scene** (the editor helper creates and saves the starter scene).
+5. Open `Assets/Scenes/AquilaArena.unity` and press Play. The bootstrap creates the arena, bases, walls, towers, units and a minimal HUD at runtime.
+6. For Android: switch platform to Android, set package ID `com.aquila.studios.rts`, choose IL2CPP/ARM64, then Build.
 
-## Commandes disponibles
-- Boutons de recrutement : légionnaire, assassin, pyromancien, escouades, archers, fauconnier, éléphant et gardien.
-- **ASSAUT** : envoie progressivement les unités en réserve.
-- **RETRAITE** : ordonne le repli des unités déployées.
-- **PAUSE** : suspend les décisions de combat.
-- Formations : phalange, colonne, ligne et coin.
+## Controls
+- Tap/click a unit to select it.
+- Use HUD buttons to recruit infantry/archers, deploy reserves, retreat, or choose a formation.
+- Units automatically engage nearby enemies, walls and the enemy core.
 
-## Générer un APK
-Dans Unity : `File > Build Profiles > Android > Switch Platform > Build`.
-Pour une première installation sur un téléphone, utiliser un APK de test. La publication Play Store demandera une configuration de signature et un AAB.
+## Core systems
+- `AquilaGameBootstrap`: runtime arena and HUD creation. `Assets/AQUILA/Editor/AquilaSceneCreator.cs`: one-click starter scene creation.
+- `AquilaUnit`: unit health, movement, combat, retreat and target selection.
+- `AquilaBase` / `AquilaWall`: base core and destructible defenses.
+- `AquilaRecruitment`: gold, reserve roster, squads and deployment.
+- `AquilaFormationController`: line, phalanx, column and wedge formations.
+- `AquilaDefenseTower`: automated defensive fire.
+- `AquilaWaveSpawner`: escalating enemy waves.
+- `AquilaGameManager`: match state and win/loss handling.
 
-## Limites honnêtes
-Cette archive est un projet source et non un APK compilé. Elle n'a pas été exécutée dans Unity dans cet environnement. Les unités utilisent encore des primitives 3D ; il faut encore ajouter des modèles, animations, sons, VFX, navigation de terrain robuste, sauvegardes, équilibrage, tests de performance et tests sur téléphone. Les tours utilisent une recherche de cible simple adaptée au prototype, à optimiser pour de grandes armées.
+## Android performance targets
+Start with URP, baked lighting, low-poly meshes, GPU instancing, pooled projectiles/VFX, capped active unit counts and scalable quality settings. Profile on the actual target phone; no performance claim is made before device testing.
+
+## What is included
+The ZIP contains the Unity project source, runtime systems, editor scene-creation helper, package manifest and Android setup notes. It does not contain commercial-quality 3D character/architecture assets or an APK. The visual style in this first playable build is intentionally placeholder geometry; replacing it with original art and animations is the next production milestone.
